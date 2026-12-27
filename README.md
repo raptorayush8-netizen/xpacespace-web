@@ -13,7 +13,8 @@ for persistent storage. No server, database or credit card needed.
 
 ### Step 1 — Push the site to GitHub
 
-Run these inside the `placeholder-site` folder (replace `<your-username>` and `<repo-name>`):
+The repository root **is** the site folder — `netlify.toml`, `package.json` and `public/` sit at
+the top level, so Netlify needs no Base directory setting (replace `<your-username>` and `<repo-name>`):
 
 ```bash
 cd "C:\Users\AYUSH\Documents\xpace websies\placeholder-site"
@@ -28,16 +29,16 @@ git push -u origin main
 `node_modules/`, `.netlify/` and local runtime uploads are ignored via `.gitignore`.
 Seed content (`data/site.json`) and seed images (`public/uploads/`) are committed.
 
-> If you instead push the **parent folder** (`xpace websies`) as the repo, set Netlify's
-> **Base directory** to `placeholder-site`. The config inside `placeholder-site/netlify.toml` is
-> then picked up automatically. Pushing `placeholder-site` as its own repo is simpler.
+> If this folder instead sits inside a larger repository (for example `repo/placeholder-site`),
+> set Netlify's **Base directory** to `placeholder-site`; `netlify.toml` inside it is then picked up
+> automatically.
 
 ### Step 2 — Create the Netlify site
 
 1. Go to <https://app.netlify.com> → **Add new site → Import an existing project → GitHub**.
 2. Pick the repository.
 3. Build settings (Netlify reads `netlify.toml`, so most fields auto-fill):
-   - **Base directory**: empty (or `placeholder-site` if you pushed the parent folder)
+   - **Base directory**: leave empty (only set `placeholder-site` if the site is nested inside a larger repo)
    - **Build command**: leave empty
    - **Publish directory**: `public`
 4. **Environment variables** — add before deploying (or add now and redeploy):
@@ -155,7 +156,7 @@ Authenticated requests send `X-Admin-Token: <token>`.
 ## 7. Project structure
 
 ```
-placeholder-site/
+xpacespace-web/             repository root (= this site folder)
 ├─ public/                  static site (pages, CSS/JS, sections, assets, seed uploads)
 │  ├─ admin.html            admin panel (noindex)
 │  └─ js/config.js          optional XPACE_API_BASE override (empty for Netlify)
