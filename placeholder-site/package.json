@@ -1,0 +1,13 @@
+{
+  "name": "xpacespace-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "xpacespace website, admin panel and API (Netlify Functions + Blobs)",
+  "scripts": {
+    "dev": "npx --yes netlify-cli dev",
+    "deploy": "npx --yes netlify-cli deploy --prod"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.15"
+  }
+}

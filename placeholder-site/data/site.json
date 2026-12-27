@@ -1,0 +1,211 @@
+{
+  "brand": {
+    "name": "xpacespace",
+    "tagline": "Finding New Horizons.",
+    "logo": "/assets/xpacespace-logo.png",
+    "email": "hello@xpacespace.in",
+    "location": "India"
+  },
+  "nav": {
+    "links": [
+      {
+        "label": "About",
+        "href": "/about.html"
+      },
+      {
+        "label": "Capabilities",
+        "href": "/capabilities.html"
+      },
+      {
+        "label": "Vision",
+        "href": "/vision.html"
+      },
+      {
+        "label": "Gallery",
+        "href": "/gallery.html"
+      }
+    ],
+    "ctaLabel": "Get in touch",
+    "ctaHref": "/contact.html"
+  },
+  "hero": {
+    "banners": [
+      {
+        "id": "248d44a3f0b0",
+        "image": "/uploads/f7ee9f1e27ee4c178b63b07ea0154771.jpg",
+        "eyebrow": "BUDHI X",
+        "title": "Under Devlopment",
+        "subtitle": "Launching in January",
+        "cta": "Explore",
+        "link": "https://instagram.com/xpacespace",
+        "active": true,
+        "order": 0
+      },
+      {
+        "id": "b10b8933f87f",
+        "image": "/uploads/77e920204e6b437c8cf377076be6466e.jpg",
+        "eyebrow": "PERMIT",
+        "title": "PERMIT",
+        "subtitle": "We have permission from school community for the model rocket",
+        "cta": "",
+        "link": "",
+        "active": true,
+        "order": 1
+      }
+    ],
+    "scrollLabel": "Scroll",
+    "secondaryCtaLabel": "Our work",
+    "secondaryCtaLink": "/gallery.html"
+  },
+  "intro": {
+    "kicker": "Introduction",
+    "title": "Curiosity, engineered\ninto flight.",
+    "lead": "xpacespace is a crew of students and makers turning bold ideas into things that actually fly.",
+    "text": "We design, build and test our own rockets and experiments — learning fast, sharing what we discover, and pushing every project a little further than the last.",
+    "image": "/uploads/339a1f5aef984632b9229e3fed6f6806.jpg",
+    "imageTag": "Finding New Horizons.",
+    "stats": [
+      {
+        "value": "01",
+        "label": "Flagship mission"
+      },
+      {
+        "value": "100%",
+        "label": "Built in-house"
+      },
+      {
+        "value": "January",
+        "label": "Launch window"
+      }
+    ],
+    "buttonText": "More about us",
+    "buttonLink": "/about.html"
+  },
+  "crew": {
+    "kicker": "Crew status",
+    "title": "Where we stand\nright now.",
+    "note": "A live snapshot of the mission, the build, and the crew behind it.",
+    "items": [
+      {
+        "label": "Mission",
+        "value": "BUDHI X",
+        "detail": "Flagship model rocket",
+        "state": "active"
+      },
+      {
+        "label": "Phase",
+        "value": "In development",
+        "detail": "Airframe, recovery & launch systems",
+        "state": "active"
+      },
+      {
+        "label": "Launch window",
+        "value": "January",
+        "detail": "Target lift-off — weather permitting",
+        "state": "soon"
+      },
+      {
+        "label": "Crew",
+        "value": "Open roles",
+        "detail": "Always looking for curious people",
+        "state": "open"
+      }
+    ]
+  },
+  "join": {
+    "kicker": "Join the crew",
+    "title": "Build the future\nwith us.",
+    "text": "We’re a crew of builders, designers and dreamers. If you’re curious, ambitious and ready to make something real, there’s a place for you here.",
+    "perks": [
+      "Design",
+      "Engineering",
+      "Storytelling",
+      "Curiosity"
+    ],
+    "buttonText": "Join the crew",
+    "buttonLink": "/contact.html",
+    "note": "No prior experience required — just bring your curiosity. (selection on behalf live test)"
+  },
+  "about": {
+    "kicker": "About xpacespace",
+    "title": "Built for the\nnext frontier.",
+    "lead": "xpacespace is where bold ideas find room to grow.",
+    "text": "We bring clarity, design, and engineering together to create work that feels purposeful and ready for tomorrow. From first concept to final launch, we focus on what matters — precision, momentum, and impact.",
+    "image": "/uploads/34a0272188b045248e2ea8dfcfbe1490.jpg",
+    "imageTag": "xpacespace",
+    "tagIndex": "01",
+    "signatureName": "xpacespace",
+    "signatureNote": "Beyond boundaries."
+  },
+  "capabilities": {
+    "kicker": "What we do",
+    "title": "Ideas, engineered\nwith intent.",
+    "note": "Focused capabilities built to take ambitious projects from vision to reality.",
+    "items": [
+      {
+        "index": "01",
+        "title": "Strategy & Vision",
+        "text": "We define the direction early — turning raw ideas into clear, actionable plans."
+      },
+      {
+        "index": "02",
+        "title": "Design & Experience",
+        "text": "We craft clean, thoughtful experiences that balance beauty with purpose."
+      },
+      {
+        "index": "03",
+        "title": "Build & Launch",
+        "text": "We bring ideas to life with precision, care, and a drive to go further."
+      }
+    ]
+  },
+  "statement": {
+    "kicker": "The mission",
+    "title": "There’s more room\nout there.",
+    "text": "The future belongs to those who dare to explore it. At xpacespace, we create the space for ideas to reach beyond the expected."
+  },
+  "gallery": {
+    "kicker": "Gallery",
+    "title": "A glimpse into\nour world.",
+    "note": "Vision, craft, and the journey forward.",
+    "items": [
+      {
+        "image": "/assets/gallery-1.svg",
+        "label": "Vision",
+        "size": "wide"
+      },
+      {
+        "image": "/assets/gallery-2.svg",
+        "label": "Craft",
+        "size": "normal"
+      },
+      {
+        "image": "/assets/gallery-3.svg",
+        "label": "Process",
+        "size": "normal"
+      },
+      {
+        "image": "/assets/gallery-4.svg",
+        "label": "Horizon",
+        "size": "wide"
+      },
+      {
+        "image": "/uploads/faaba2c068044dc2b58ef353813e82a7.jpg",
+        "label": "New item",
+        "size": "normal"
+      }
+    ]
+  },
+  "contact": {
+    "kicker": "Contact",
+    "title": "Let’s build\nsomething extraordinary.",
+    "lead": "Have an idea or a project in mind? Let’s make it real.",
+    "email": "hello@xpacespace.in",
+    "location": "India",
+    "buttonText": "Send message"
+  },
+  "footer": {
+    "copyright": "© 2026 xpacespace. All rights reserved.",
+    "backToTopLabel": "Back to top"
+  }
+}

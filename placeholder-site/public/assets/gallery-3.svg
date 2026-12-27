@@ -1,0 +1,17 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500">
+  <defs>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f1f0ec"/><stop offset="100%" stop-color="#d7d4cd"/></linearGradient>
+  </defs>
+  <rect width="1200" height="1500" fill="url(#b)"/>
+  <g stroke="#1a1d22" opacity="0.1">
+    <path d="M0 300 H1200 M0 600 H1200 M0 900 H1200 M0 1200 H1200" />
+    <path d="M300 0 V1500 M600 0 V1500 M900 0 V1500" />
+  </g>
+  <g fill="none" stroke="#1a1d22" stroke-width="1">
+    <path d="M220 1050 C420 900, 520 1100, 700 860 S980 700, 1020 540" />
+    <circle cx="220" cy="1050" r="8" fill="#f1f0ec"/><circle cx="700" cy="860" r="8" fill="#f1f0ec"/><circle cx="1020" cy="540" r="8" fill="#b08a57"/>
+  </g>
+  <text x="180" y="170" font-family="Arial,Helvetica,sans-serif" font-size="13" letter-spacing="10" fill="#8a7a64">xpacespace</text>
+  <text x="180" y="1360" font-family="Arial,Helvetica,sans-serif" font-size="64" font-weight="300" fill="#1a1d22">Process</text>
+  <text x="180" y="1405" font-family="Arial,Helvetica,sans-serif" font-size="15" letter-spacing="4" fill="#6a665f">FROM IDEA TO LAUNCH</text>
+</svg>

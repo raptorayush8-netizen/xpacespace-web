@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#14181d" />
+  <meta name="description" content="xpacespace — Finding New Horizons. We bring clarity, design, and engineering together to build what comes next." />
+  <meta property="og:title" content="xpacespace — Finding New Horizons" />
+  <meta property="og:description" content="We bring clarity, design, and engineering together to build what comes next." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/assets/gallery-1.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <title>xpacespace — Finding New Horizons</title>
+  <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <!-- NAV -->
+  <header class="site-nav" id="site-nav">
+    <a class="brand" href="/" aria-label="xpacespace home">
+      <img src="./assets/xpacespace-logo.png" alt="xpacespace logo" class="brand-logo" id="brand-logo" />
+      <span class="brand-name" id="brand-name">xpacespace</span>
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+      <a href="/about.html">About</a>
+      <a href="/capabilities.html">Capabilities</a>
+      <a href="/vision.html">Vision</a>
+      <a href="/gallery.html">Gallery</a>
+    </nav>
+    <div class="nav-right">
+      <a class="btn sm" id="nav-cta" href="/contact.html">Get in touch</a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-controls="nav-links" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- Home page: hero banner slider -->
+  <div id="section-hero" data-section="./sections/hero.html"></div>
+
+  <!-- Home page: Introduction, Crew status, Join the crew -->
+  <div id="section-intro" data-section="./sections/intro.html"></div>
+  <div id="section-crew" data-section="./sections/crew.html"></div>
+  <div id="section-join" data-section="./sections/join.html"></div>
+
+  <!-- Shared footer -->
+  <div id="section-footer" data-section="./sections/footer.html"></div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="./js/config.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>

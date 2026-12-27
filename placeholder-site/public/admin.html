@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#14181d" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>xpacespace Admin</title>
+  <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body class="admin-body">
+  <!-- LOGIN -->
+  <div class="login-screen" id="login-screen">
+    <form class="login-card" id="login-form">
+      <img src="./assets/xpacespace-logo.png" alt="xpacespace logo" class="brand-logo" style="width:44px;height:44px;" />
+      <div class="kicker" style="margin-top:18px;">Restricted Access</div>
+      <h1>Admin Panel</h1>
+      <p>Sign in to manage website content, images, and banners.</p>
+      <div class="field">
+        <label for="admin-password">Password</label>
+        <input id="admin-password" type="password" placeholder="Enter password" autocomplete="current-password" required />
+      </div>
+      <button class="btn" type="submit" id="login-btn" style="width:100%;">Unlock panel →</button>
+      <div class="login-hint">Demo default password: <code>admin123</code></div>
+    </form>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboard" class="hidden">
+    <header class="admin-top">
+      <a class="brand" href="./index.html">
+        <img src="./assets/xpacespace-logo.png" alt="xpacespace logo" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name">xpacespace</span>
+          <span class="brand-sub" style="font-family:var(--mono);font-size:9px;letter-spacing:.18em;color:var(--dim);text-transform:uppercase;">Admin / Content Manager</span>
+        </div>
+      </a>
+      <div class="admin-top-right">
+        <a class="btn ghost sm" href="./index.html" target="_blank" rel="noopener">View site ↗</a>
+        <button class="btn ghost sm" id="logout-btn">Log out</button>
+      </div>
+    </header>
+
+    <main class="admin-wrap">
+      <div class="admin-head">
+        <div class="kicker">Website Content</div>
+        <h1>Manage your site</h1>
+        <p>Edit every section from here. Changes save to the server and show on the live site.</p>
+      </div>
+
+      <div class="admin-tabs" id="admin-tabs">
+        <button class="admin-tab active" data-tab="hero">Hero banners</button>
+        <button class="admin-tab" data-tab="home">Home page</button>
+        <button class="admin-tab" data-tab="global">Global / Nav</button>
+        <button class="admin-tab" data-tab="about">About</button>
+        <button class="admin-tab" data-tab="capabilities">Capabilities</button>
+        <button class="admin-tab" data-tab="statement">Statement</button>
+        <button class="admin-tab" data-tab="gallery">Gallery</button>
+        <button class="admin-tab" data-tab="contact">Contact & Footer</button>
+        <button class="admin-tab" data-tab="messages">Messages <span class="tab-badge hidden" id="messages-badge">0</span></button>
+        <button class="admin-tab" data-tab="advanced">Advanced JSON</button>
+      </div>
+
+      <!-- HERO / BANNERS -->
+      <section class="admin-tab-panel" id="tab-hero">
+        <div class="admin-grid">
+          <section class="panel">
+            <div class="panel-head"><span>Add new banner</span><span>Upload</span></div>
+            <div class="panel-body">
+              <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose banner image">
+                <input type="file" id="new-image" class="file-hidden" accept="image/png,image/jpeg,image/webp,image/gif" />
+                <div class="dropzone-icon">＋</div>
+                <strong>Drop image here or click</strong>
+                <small>PNG · JPG · WEBP · GIF / Max 4 MB</small>
+              </div>
+              <button class="btn danger sm hidden" id="clear-image" style="margin-top:8px;width:100%;">Remove selected image</button>
+              <div style="margin-top:20px;">
+                <div class="field"><label for="new-eyebrow">Eyebrow label</label><input id="new-eyebrow" type="text" placeholder="xpacespace / 01" maxlength="120" /></div>
+                <div class="field"><label for="new-title">Banner title (use line break for new line)</label><textarea id="new-title" rows="2" style="min-height:74px;" placeholder="Building the next&#10;frontier" maxlength="180"></textarea></div>
+                <div class="field"><label for="new-subtitle">Subtitle</label><textarea id="new-subtitle" placeholder="A short supporting line..." maxlength="500"></textarea></div>
+                <div class="banner-row">
+                  <div class="field" style="flex:1;"><label for="new-cta">Button text</label><input id="new-cta" type="text" placeholder="Discover more" maxlength="80" /></div>
+                  <div class="field" style="flex:1;">
+                    <label for="new-link">Button link</label>
+                    <input id="new-link" type="text" placeholder="/contact.html or https://instagram.com/xpacespace" maxlength="300" />
+                    <small class="field-hint">Page (e.g. <code>/contact.html</code>), section (<code>#contact</code>), full URL, or domain — <code>https://</code> auto-adds.</small>
+                  </div>
+                </div>
+                <button class="btn" id="add-btn" style="width:100%;margin-top:6px;">Add banner →</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head"><span>Hero banners</span><span id="banner-count">00</span></div>
+            <div class="panel-body">
+              <div class="banner-list" id="banner-list"></div>
+              <div class="empty-state" id="empty-list">No banners yet. Add one on the left.</div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- HOME PAGE SECTIONS -->
+      <section class="admin-tab-panel hidden" id="tab-home">
+        <div class="panel">
+          <div class="panel-head"><span>Home page sections</span><span>Introduction · Crew status · Join the crew</span></div>
+          <div class="panel-body">
+            <h3 class="admin-subhead first">Introduction</h3>
+            <div class="admin-form-grid" style="margin-top:16px;">
+              <div class="field"><label>Kicker</label><input id="home-intro-kicker" type="text" /></div>
+              <div class="field"><label>Title (use line break for new line)</label><textarea id="home-intro-title" rows="2"></textarea></div>
+              <div class="field"><label>Lead paragraph</label><textarea id="home-intro-lead" rows="2"></textarea></div>
+              <div class="field"><label>Body text</label><textarea id="home-intro-text" rows="3"></textarea></div>
+              <div class="field">
+                <label>Intro image</label>
+                <div class="image-picker">
+                  <img id="home-intro-image-preview" class="image-preview" alt="Intro preview" />
+                  <div class="image-picker-actions">
+                    <input type="file" id="home-intro-image-file" class="file-hidden" accept="image/png,image/jpeg,image/webp,image/gif" />
+                    <button class="btn ghost sm" type="button" id="home-intro-image-upload">Upload image</button>
+                    <span class="muted">PNG/JPG/WebP/GIF</span>
+                  </div>
+                </div>
+              </div>
+              <div class="field"><label>Image tag</label><input id="home-intro-image-tag" type="text" /></div>
+              <div class="field">
+                <label>Stats (shown in a row under the intro)</label>
+                <div class="home-list" id="home-intro-stats-list"></div>
+                <div class="banner-row" style="margin-top:12px;"><button class="btn ghost sm" type="button" id="add-intro-stat">+ Add stat</button></div>
+              </div>
+              <div class="home-card-grid">
+                <div class="field"><label>Button text</label><input id="home-intro-btn-text" type="text" /></div>
+                <div class="field"><label>Button link</label><input id="home-intro-btn-link" type="text" placeholder="/about.html or https://..." /></div>
+              </div>
+              <div class="form-actions"><button class="btn" type="button" id="save-home-intro">Save introduction</button></div>
+            </div>
+
+            <h3 class="admin-subhead">Crew status</h3>
+            <div class="admin-form-grid" style="margin-top:16px;">
+              <div class="field"><label>Kicker</label><input id="home-crew-kicker" type="text" /></div>
+              <div class="field"><label>Title (use line break for new line)</label><textarea id="home-crew-title" rows="2"></textarea></div>
+              <div class="field"><label>Note</label><input id="home-crew-note" type="text" /></div>
+              <div class="field">
+                <label>Status rows</label>
+                <div class="home-list" id="home-crew-list"></div>
+                <div class="banner-row" style="margin-top:12px;"><button class="btn ghost sm" type="button" id="add-crew-item">+ Add status row</button></div>
+              </div>
+              <div class="form-actions"><button class="btn" type="button" id="save-home-crew">Save crew status</button></div>
+            </div>
+
+            <h3 class="admin-subhead">Join the crew</h3>
+            <div class="admin-form-grid" style="margin-top:16px;">
+              <div class="field"><label>Kicker</label><input id="home-join-kicker" type="text" /></div>
+              <div class="field"><label>Title (use line break for new line)</label><textarea id="home-join-title" rows="2"></textarea></div>
+              <div class="field"><label>Text</label><textarea id="home-join-text" rows="3"></textarea></div>
+              <div class="field"><label>Perks / roles (one per line)</label><textarea id="home-join-perks" rows="4"></textarea></div>
+              <div class="home-card-grid">
+                <div class="field"><label>Button text</label><input id="home-join-btn-text" type="text" /></div>
+                <div class="field"><label>Button link</label><input id="home-join-btn-link" type="text" placeholder="/contact.html or https://..." /></div>
+              </div>
+              <div class="field"><label>Small note under button</label><input id="home-join-note" type="text" /></div>
+              <div class="form-actions"><button class="btn" type="button" id="save-home-join">Save join the crew</button></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section class="admin-tab-panel hidden" id="tab-about">
+        <div class="panel">
+          <div class="panel-head"><span>About section</span><span>Content</span></div>
+          <div class="panel-body admin-form-grid">
+            <div class="field"><label>Kicker</label><input id="about-kicker-input" type="text" /></div>
+            <div class="field"><label>Title (use line break for new line)</label><textarea id="about-title-input" rows="2"></textarea></div>
+            <div class="field"><label>Lead paragraph</label><textarea id="about-lead-input" rows="3"></textarea></div>
+            <div class="field"><label>Body text</label><textarea id="about-text-input" rows="4"></textarea></div>
+            <div class="field"><label>Image tag</label><input id="about-image-tag-input" type="text" /></div>
+            <div class="field"><label>Signature name</label><input id="about-signature-name-input" type="text" /></div>
+            <div class="field"><label>Signature note</label><input id="about-signature-note-input" type="text" /></div>
+            <div class="field">
+              <label>About image</label>
+              <div class="image-picker">
+                <img id="about-image-preview" class="image-preview" alt="About preview" />
+                <div class="image-picker-actions">
+                  <input type="file" id="about-image-file" class="file-hidden" accept="image/png,image/jpeg,image/webp,image/gif" />
+                  <button class="btn ghost sm" type="button" id="about-image-upload">Upload image</button>
+                  <span class="muted">PNG/JPG/WebP/GIF</span>
+                </div>
+              </div>
+            </div>
+            <div class="form-actions"><button class="btn" type="button" id="save-about">Save about section</button></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CAPABILITIES -->
+      <section class="admin-tab-panel hidden" id="tab-capabilities">
+        <div class="panel">
+          <div class="panel-head"><span>Capabilities section</span><span>Content</span></div>
+          <div class="panel-body">
+            <div class="admin-form-grid">
+              <div class="field"><label>Kicker</label><input id="cap-kicker" type="text" /></div>
+              <div class="field"><label>Title</label><textarea id="cap-title" rows="2"></textarea></div>
+              <div class="field"><label>Note</label><input id="cap-note" type="text" /></div>
+            </div>
+            <div class="cap-admin-list" id="cap-admin-list"></div>
+            <div class="form-actions"><button class="btn" type="button" id="save-capabilities">Save capabilities</button></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STATEMENT -->
+      <section class="admin-tab-panel hidden" id="tab-statement">
+        <div class="panel">
+          <div class="panel-head"><span>Statement section</span><span>Content</span></div>
+          <div class="panel-body admin-form-grid">
+            <div class="field"><label>Kicker</label><input id="statement-kicker-input" type="text" /></div>
+            <div class="field"><label>Title (use line break for new line)</label><textarea id="statement-title-input" rows="2"></textarea></div>
+            <div class="field"><label>Text</label><textarea id="statement-text-input" rows="4"></textarea></div>
+            <div class="form-actions"><button class="btn" type="button" id="save-statement">Save statement</button></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GALLERY -->
+      <section class="admin-tab-panel hidden" id="tab-gallery">
+        <div class="panel">
+          <div class="panel-head"><span>Gallery section</span><span>Content</span></div>
+          <div class="panel-body">
+            <div class="admin-form-grid">
+              <div class="field"><label>Kicker</label><input id="gallery-kicker-input" type="text" /></div>
+              <div class="field"><label>Title (use line break for new line)</label><textarea id="gallery-title-input" rows="2"></textarea></div>
+              <div class="field"><label>Note</label><input id="gallery-note-input" type="text" /></div>
+            </div>
+            <div class="gallery-admin-list" id="gallery-admin-list"></div>
+            <div class="form-actions" style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn ghost" type="button" id="add-gallery-item">+ Add gallery item</button>
+              <button class="btn" type="button" id="save-gallery">Save gallery</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GLOBAL / NAV -->
+      <section class="admin-tab-panel hidden" id="tab-global">
+        <div class="panel">
+          <div class="panel-head"><span>Global / Navigation / Hero extras</span><span>Content</span></div>
+          <div class="panel-body admin-form-grid">
+            <div class="field"><label>Brand name</label><input id="global-brand-name" type="text" /></div>
+            <div class="field"><label>Tagline</label><input id="global-tagline" type="text" /></div>
+            <div class="field"><label>Brand email</label><input id="global-email" type="text" /></div>
+            <div class="field"><label>Brand location</label><input id="global-location" type="text" /></div>
+            <div class="field">
+              <label>Logo image</label>
+              <div class="image-picker">
+                <img id="global-logo-preview" class="image-preview" alt="Logo preview" style="max-width:140px;aspect-ratio:1/1;object-fit:contain;padding:18px;" />
+                <div class="image-picker-actions">
+                  <input type="file" id="global-logo-file" class="file-hidden" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" />
+                  <button class="btn ghost sm" type="button" id="global-logo-upload">Upload logo</button>
+                </div>
+              </div>
+            </div>
+            <hr style="border:0;border-top:1px solid var(--line);margin:8px 0;">
+            <div class="field"><label>Nav link 1 label</label><input id="nav1-label" type="text" /></div>
+            <div class="field"><label>Nav link 1 URL</label><input id="nav1-href" type="text" placeholder="/about.html or https://..." /></div>
+            <div class="field"><label>Nav link 2 label</label><input id="nav2-label" type="text" /></div>
+            <div class="field"><label>Nav link 2 URL</label><input id="nav2-href" type="text" placeholder="/capabilities.html or https://..." /></div>
+            <div class="field"><label>Nav link 3 label</label><input id="nav3-label" type="text" /></div>
+            <div class="field"><label>Nav link 3 URL</label><input id="nav3-href" type="text" placeholder="/vision.html or https://..." /></div>
+            <div class="field"><label>Nav link 4 label</label><input id="nav4-label" type="text" /></div>
+            <div class="field"><label>Nav link 4 URL</label><input id="nav4-href" type="text" placeholder="/gallery.html or https://..." /></div>
+            <div class="field"><label>Nav CTA label</label><input id="nav-cta-label" type="text" /></div>
+            <div class="field"><label>Nav CTA link</label><input id="nav-cta-href" type="text" placeholder="/contact.html or https://..." /></div>
+            <hr style="border:0;border-top:1px solid var(--line);margin:8px 0;">
+            <div class="field"><label>Hero secondary button label</label><input id="hero-secondary-label" type="text" /></div>
+            <div class="field"><label>Hero secondary button link</label><input id="hero-secondary-link" type="text" placeholder="/gallery.html or https://..." /></div>
+            <div class="field"><label>Hero scroll label</label><input id="hero-scroll-label-input" type="text" /></div>
+            <div class="form-actions"><button class="btn" type="button" id="save-global">Save global settings</button></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT / FOOTER -->
+      <section class="admin-tab-panel hidden" id="tab-contact">
+        <div class="panel">
+          <div class="panel-head"><span>Contact & footer</span><span>Content</span></div>
+          <div class="panel-body admin-form-grid">
+            <div class="field"><label>Contact kicker</label><input id="contact-kicker-input" type="text" /></div>
+            <div class="field"><label>Contact title</label><textarea id="contact-title-input" rows="2"></textarea></div>
+            <div class="field"><label>Contact lead</label><textarea id="contact-lead-input" rows="3"></textarea></div>
+            <div class="field"><label>Email</label><input id="contact-email-input" type="text" /></div>
+            <div class="field"><label>Location</label><input id="contact-location-input" type="text" /></div>
+            <div class="field"><label>Button text</label><input id="contact-button-input" type="text" /></div>
+            <hr style="border:0;border-top:1px solid var(--line);margin:8px 0;">
+            <div class="field"><label>Footer copyright</label><input id="footer-copy-input" type="text" /></div>
+            <div class="field"><label>Footer "back to top" label</label><input id="footer-backtotop-input" type="text" /></div>
+            <div class="form-actions"><button class="btn" type="button" id="save-contact">Save contact & footer</button></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MESSAGES -->
+      <section class="admin-tab-panel hidden" id="tab-messages">
+        <div class="panel">
+          <div class="panel-head"><span>Contact messages</span><span id="messages-count">00</span></div>
+          <div class="panel-body">
+            <div class="messages-toolbar">
+              <p class="muted" style="margin:0;">Every message sent from the contact form on the website appears here. Unread messages are highlighted.</p>
+              <button class="btn ghost sm" type="button" id="refresh-messages">Refresh</button>
+            </div>
+            <div class="message-list" id="message-list"></div>
+            <div class="empty-state hidden" id="messages-empty">No messages yet. New enquiries from the contact page will show up here.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ADVANCED JSON -->
+      <section class="admin-tab-panel hidden" id="tab-advanced">
+        <div class="panel">
+          <div class="panel-head"><span>Advanced — full site JSON</span><span>Power mode</span></div>
+          <div class="panel-body">
+            <p class="muted" style="margin-bottom:14px;">Yahan se aap poori site ka JSON dekh/edit kar sakte ho (har field). Galat JSON save mat karna.</p>
+            <textarea id="advanced-json" style="width:100%;min-height:520px;font-family:var(--mono);font-size:12px;line-height:1.7;padding:16px;border:1px solid var(--line);background:#fbfbfa;"></textarea>
+            <div class="form-actions" style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn" type="button" id="save-advanced">Save full JSON</button>
+              <button class="btn ghost" type="button" id="reload-advanced">Reload from server</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="./js/config.js"></script>
+  <script src="./js/admin.js"></script>
+</body>
+</html>
